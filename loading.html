@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            width:100vw;
+            height:100vh;
+            overflow:hidden;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            font-family:'Segoe UI',sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fafc,
+                    #eef2ff
+                );
+        }
+
+        .card{
+
+            position:relative;
+
+            width:420px;
+
+            padding:36px;
+
+            overflow:hidden;
+
+            border-radius:28px;
+
+            text-align:center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.96),
+                    rgba(248,250,252,0.92)
+                );
+
+            box-shadow:
+                0 12px 40px rgba(15,23,42,0.08);
+
+            backdrop-filter:blur(14px);
+        }
+
+        .glow-top{
+
+            position:absolute;
+
+            top:-100px;
+            right:-100px;
+
+            width:240px;
+            height:240px;
+
+            border-radius:50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(59,130,246,0.22),
+                    transparent 70%
+                );
+        }
+
+        .glow-bottom{
+
+            position:absolute;
+
+            bottom:-90px;
+            left:-90px;
+
+            width:200px;
+            height:200px;
+
+            border-radius:50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(96,165,250,0.12),
+                    transparent 70%
+                );
+        }
+
+        .loader-wrapper{
+
+            position:relative;
+
+            width:88px;
+            height:88px;
+
+            margin:0 auto 26px auto;
+        }
+
+        .pulse{
+
+            position:absolute;
+
+            inset:0;
+
+            border-radius:50%;
+
+            background:rgba(59,130,246,0.10);
+
+            animation:pulse 2s infinite;
+        }
+
+        .loader{
+
+            position:absolute;
+
+            inset:0;
+
+            border-radius:50%;
+
+            border:6px solid rgba(191,219,254,0.55);
+
+            border-top:6px solid #2563eb;
+
+            background:white;
+
+            animation:spin 1s linear infinite;
+
+            box-shadow:
+                0 6px 18px rgba(37,99,235,0.12);
+        }
+
+        .center-icon{
+
+            position:absolute;
+
+            top:50%;
+            left:50%;
+
+            transform:translate(-50%,-50%);
+
+            font-size:24px;
+        }
+
+        .badge{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:6px;
+
+            padding:6px 12px;
+
+            border-radius:999px;
+
+            background:rgba(37,99,235,0.08);
+
+            color:#2563eb;
+
+            font-size:11px;
+
+            font-weight:700;
+
+            letter-spacing:0.5px;
+
+            margin-bottom:18px;
+        }
+
+        h1{
+
+            margin:0;
+
+            font-size:30px;
+
+            color:#0f172a;
+        }
+
+        .subtitle{
+
+            margin-top:14px;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            color:#334155;
+        }
+
+        .description{
+
+            margin-top:10px;
+
+            line-height:1.7;
+
+            font-size:13px;
+
+            color:#64748b;
+        }
+
+        .progress-container{
+
+            position:relative;
+
+            width:100%;
+
+            height:14px;
+
+            overflow:hidden;
+
+            margin-top:28px;
+
+            border-radius:999px;
+
+            background:#e2e8f0;
+        }
+
+        .shine{
+
+            position:absolute;
+
+            top:0;
+            left:-40%;
+
+            width:40%;
+            height:100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,0.45),
+                    transparent
+                );
+
+            animation:shine 2s linear infinite;
+        }
+
+        .progress{
+
+            width:72%;
+
+            height:100%;
+
+            border-radius:999px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #3b82f6,
+                    #60a5fa
+                );
+
+            animation:progressMove 3s ease-in-out infinite alternate;
+        }
+
+        .footer{
+
+            margin-top:14px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            font-size:12px;
+
+            color:#94a3b8;
+        }
+
+        .status{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:6px;
+        }
+
+        .status-dot{
+
+            width:7px;
+            height:7px;
+
+            border-radius:50%;
+
+            background:#22c55e;
+
+            animation:pulseDot 1.5s infinite;
+        }
+
+        @keyframes spin{
+
+            from{
+                transform:rotate(0deg);
+            }
+
+            to{
+                transform:rotate(360deg);
+            }
+
+        }
+
+        @keyframes pulse{
+
+            0%{
+                transform:scale(.9);
+                opacity:.7;
+            }
+
+            70%{
+                transform:scale(1.2);
+                opacity:0;
+            }
+
+            100%{
+                opacity:0;
+            }
+
+        }
+
+        @keyframes shine{
+
+            from{
+                left:-40%;
+            }
+
+            to{
+                left:140%;
+            }
+
+        }
+
+        @keyframes pulseDot{
+
+            0%{
+                opacity:.3;
+            }
+
+            50%{
+                opacity:1;
+            }
+
+            100%{
+                opacity:.3;
+            }
+
+        }
+
+        @keyframes progressMove{
+
+            from{
+                width:68%;
+            }
+
+            to{
+                width:82%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="glow-top"></div>
+
+        <div class="glow-bottom"></div>
+
+        <div class="loader-wrapper">
+
+            <div class="pulse"></div>
+
+            <div class="loader"></div>
+
+            <div class="center-icon">
+                ⚡
+            </div>
+
+        </div>
+
+        <div class="badge">
+            ● PROCESSAMENTO EM EXECUÇÃO
+        </div>
+
+        <h1>
+            Inicializando Sistema
+        </h1>
+
+        <div class="subtitle">
+            Processando informações...
+        </div>
+
+        <div class="description">
+            Aguarde enquanto os recursos necessários
+            são carregados e configurados.
+        </div>
+
+        <div class="progress-container">
+
+            <div class="shine"></div>
+
+            <div class="progress"></div>
+
+        </div>
+
+        <div class="footer">
+
+            <div class="status">
+
+                <div class="status-dot"></div>
+
+                Sistema operacional
+
+            </div>
+
+            <div>
+                72%
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
